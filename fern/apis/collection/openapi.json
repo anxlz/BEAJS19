@@ -1,0 +1,1352 @@
+{
+  "info": {
+    "title": "Assignment19 - E-Commerce API",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "Root"
+    },
+    {
+      "name": "Authentication"
+    },
+    {
+      "name": "Products"
+    },
+    {
+      "name": "Validation"
+    },
+    {
+      "name": "Pipes"
+    },
+    {
+      "name": "Demo"
+    },
+    {
+      "name": "Delete Product"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Root"
+        ],
+        "summary": "1.1 Hello",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "get",
+        "x-fern-sdk-group-name": [
+          "Root"
+        ],
+        "x-fern-sdk-method-name": "1.1 Hello"
+      }
+    },
+    "/products": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "3.3 Get All Products",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getProducts",
+        "x-fern-sdk-group-name": [
+          "Products"
+        ],
+        "x-fern-sdk-method-name": "3.3 Get All Products"
+      },
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "3.1 Create Product",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postProducts",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "price",
+                  "stock",
+                  "description"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "number"
+                  },
+                  "stock": {
+                    "type": "integer"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "name": "Phone",
+                "price": 199.5,
+                "stock": 4,
+                "description": "Android phone"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Products"
+        ],
+        "x-fern-sdk-method-name": "3.1 Create Product"
+      }
+    },
+    "/demo/slow": {
+      "get": {
+        "tags": [
+          "Demo"
+        ],
+        "summary": "6.3 Slow Response",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getDemoSlow",
+        "x-fern-sdk-group-name": [
+          "Demo"
+        ],
+        "x-fern-sdk-method-name": "6.3 Slow Response"
+      }
+    },
+    "/products/": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "3.5 Get One Product",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getProducts3",
+        "x-fern-sdk-group-name": [
+          "Products"
+        ],
+        "x-fern-sdk-method-name": "3.5 Get One Product"
+      },
+      "patch": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "3.6 Update Product",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchProducts",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "price",
+                  "stock"
+                ],
+                "properties": {
+                  "price": {
+                    "type": "integer"
+                  },
+                  "stock": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "price": 150,
+                "stock": 10
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Products"
+        ],
+        "x-fern-sdk-method-name": "3.6 Update Product"
+      },
+      "delete": {
+        "tags": [
+          "Delete Product"
+        ],
+        "summary": "7.1 Delete Product",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteProducts",
+        "x-fern-sdk-group-name": [
+          "Delete Product"
+        ],
+        "x-fern-sdk-method-name": "7.1 Delete Product"
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.3 Login",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "password": "Test@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.3 Login"
+      }
+    },
+    "/auth/signup": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.1 Signup",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthSignup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "email",
+                  "phone",
+                  "password",
+                  "confirmPassword"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "user{{$timestamp}}@example.com",
+                "phone": "+201012345678",
+                "password": "Test@12345",
+                "username": "Ahmed Ali",
+                "confirmPassword": "Test@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.1 Signup"
+      }
+    },
+    "/demo/echo/5": {
+      "post": {
+        "tags": [
+          "Demo"
+        ],
+        "summary": "6.1 Echo",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "schema": {
+              "type": "string"
+            },
+            "example": "en"
+          }
+        ],
+        "operationId": "postDemoEcho5",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "a"
+                ],
+                "properties": {
+                  "a": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "a": 1
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Demo"
+        ],
+        "x-fern-sdk-method-name": "6.1 Echo"
+      }
+    },
+    "/demo/express": {
+      "get": {
+        "tags": [
+          "Demo"
+        ],
+        "summary": "6.2 Express Req Res",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getDemoExpress",
+        "x-fern-sdk-group-name": [
+          "Demo"
+        ],
+        "x-fern-sdk-method-name": "6.2 Express Req Res"
+      }
+    },
+    "/products/abc": {
+      "get": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "4.5 Id Is Not A Number",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getProductsAbc",
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "4.5 Id Is Not A Number"
+      }
+    },
+    "/products/99999": {
+      "get": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "4.6 Product Not Found",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getProducts99999",
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "4.6 Product Not Found"
+      }
+    },
+    "/demo/pipe/param": {
+      "post": {
+        "tags": [
+          "Pipes"
+        ],
+        "summary": "5.1 Param Pipe",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postDemoPipeParam",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "type",
+                  "email"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                }
+              },
+              "example": {
+                "type": "email",
+                "email": "a@b.com"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Pipes"
+        ],
+        "x-fern-sdk-method-name": "5.1 Param Pipe"
+      }
+    },
+    "/demo/pipe/global": {
+      "patch": {
+        "tags": [
+          "Pipes"
+        ],
+        "summary": "5.7 Global Pipe (empty body)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchDemoPipeGlobal",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Pipes"
+        ],
+        "x-fern-sdk-method-name": "5.7 Global Pipe (empty body)"
+      }
+    },
+    "/demo/pipe/method": {
+      "get": {
+        "tags": [
+          "Pipes"
+        ],
+        "summary": "5.4 Method Pipe",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "flag",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": "true"
+          }
+        ],
+        "operationId": "getDemoPipeMethod",
+        "x-fern-sdk-group-name": [
+          "Pipes"
+        ],
+        "x-fern-sdk-method-name": "5.4 Method Pipe"
+      }
+    },
+    "/products#getProducts2": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "3.4 Search In Stock",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            },
+            "example": "pho"
+          },
+          {
+            "in": "query",
+            "name": "inStock",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": "true"
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer"
+            },
+            "example": "1"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            },
+            "example": "5"
+          }
+        ],
+        "operationId": "getProducts2",
+        "x-fern-sdk-group-name": [
+          "Products"
+        ],
+        "x-fern-sdk-method-name": "3.4 Search In Stock"
+      }
+    },
+    "/products#getProducts4": {
+      "get": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "4.7 Page Is Not A Number",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc"
+          }
+        ],
+        "operationId": "getProducts4",
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "4.7 Page Is Not A Number"
+      }
+    },
+    "/products#getProducts5": {
+      "get": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "4.8 Bad Boolean",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "inStock",
+            "schema": {
+              "type": "string"
+            },
+            "example": "maybe"
+          }
+        ],
+        "operationId": "getProducts5",
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "4.8 Bad Boolean"
+      }
+    },
+    "/products#postProducts2": {
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "3.2 Create Product (no stock)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postProducts2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "price"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "name": "Laptop",
+                "price": 900
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Products"
+        ],
+        "x-fern-sdk-method-name": "3.2 Create Product (no stock)"
+      }
+    },
+    "/products#postProducts3": {
+      "post": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "4.1 Create (bad values)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postProducts3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "price"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "name": "P",
+                "price": -1
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "4.1 Create (bad values)"
+      }
+    },
+    "/products#postProducts4": {
+      "post": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "4.2 Create (empty body)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postProducts4",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "4.2 Create (empty body)"
+      }
+    },
+    "/products#postProducts5": {
+      "post": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "4.3 Create (wrong type)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postProducts5",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "price"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "name": "Phone",
+                "price": "free"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "4.3 Create (wrong type)"
+      }
+    },
+    "/products/#getProducts6": {
+      "get": {
+        "tags": [
+          "Delete Product"
+        ],
+        "summary": "7.2 Get Deleted Product",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getProducts6",
+        "x-fern-sdk-group-name": [
+          "Delete Product"
+        ],
+        "x-fern-sdk-method-name": "7.2 Get Deleted Product"
+      }
+    },
+    "/products/#patchProducts2": {
+      "patch": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "4.4 Update (empty body)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchProducts2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "4.4 Update (empty body)"
+      }
+    },
+    "/auth/login#postAuthLogin2": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.4 Login (wrong password)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "password": "Wrong@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.4 Login (wrong password)"
+      }
+    },
+    "/auth/login#postAuthLogin3": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.5 Login (unknown email)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "nobody@example.com",
+                "password": "Test@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.5 Login (unknown email)"
+      }
+    },
+    "/auth/login#postAuthLogin4": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.9 Login (missing password)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin4",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.9 Login (missing password)"
+      }
+    },
+    "/auth/signup#postAuthSignup2": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.2 Signup (email used)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthSignup2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "email",
+                  "phone",
+                  "password",
+                  "confirmPassword"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "phone": "+201012345678",
+                "password": "Test@12345",
+                "username": "Ahmed Ali",
+                "confirmPassword": "Test@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.2 Signup (email used)"
+      }
+    },
+    "/auth/signup#postAuthSignup3": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.6 Signup (confirmPassword differs)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthSignup3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "email",
+                  "phone",
+                  "password",
+                  "confirmPassword"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "user{{$timestamp}}@example.com",
+                "phone": "+201012345678",
+                "password": "Test@12345",
+                "username": "Ahmed Ali",
+                "confirmPassword": "Other@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.6 Signup (confirmPassword differs)"
+      }
+    },
+    "/auth/signup#postAuthSignup4": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.7 Signup (bad values)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthSignup4",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "email",
+                  "phone",
+                  "password",
+                  "confirmPassword"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "bad",
+                "phone": "123",
+                "password": "weak",
+                "username": "Ahmed",
+                "confirmPassword": "weak"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.7 Signup (bad values)"
+      }
+    },
+    "/auth/signup#postAuthSignup5": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.8 Signup (extra field)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthSignup5",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "email",
+                  "phone",
+                  "password",
+                  "confirmPassword",
+                  "role"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "integer"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "role": 1,
+                "email": "user{{$timestamp}}@example.com",
+                "phone": "+201012345678",
+                "password": "Test@12345",
+                "username": "Ahmed Ali",
+                "confirmPassword": "Test@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.8 Signup (extra field)"
+      }
+    },
+    "/demo/pipe/param#postDemoPipeParam2": {
+      "post": {
+        "tags": [
+          "Pipes"
+        ],
+        "summary": "5.2 Param Pipe (ValidateIf)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postDemoPipeParam2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "type": "email"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Pipes"
+        ],
+        "x-fern-sdk-method-name": "5.2 Param Pipe (ValidateIf)"
+      }
+    },
+    "/demo/pipe/param#postDemoPipeParam3": {
+      "post": {
+        "tags": [
+          "Pipes"
+        ],
+        "summary": "5.3 Param Pipe (extra field)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postDemoPipeParam3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "type",
+                  "email",
+                  "extra"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "extra": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "type": "email",
+                "email": "a@b.com",
+                "extra": 1
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Pipes"
+        ],
+        "x-fern-sdk-method-name": "5.3 Param Pipe (extra field)"
+      }
+    },
+    "/demo/pipe/method#getDemoPipeMethod2": {
+      "get": {
+        "tags": [
+          "Pipes"
+        ],
+        "summary": "5.5 Method Pipe (bad flag)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "flag",
+            "schema": {
+              "type": "string"
+            },
+            "example": "maybe"
+          }
+        ],
+        "operationId": "getDemoPipeMethod2",
+        "x-fern-sdk-group-name": [
+          "Pipes"
+        ],
+        "x-fern-sdk-method-name": "5.5 Method Pipe (bad flag)"
+      }
+    },
+    "/demo/pipe/global#patchDemoPipeGlobal2": {
+      "patch": {
+        "tags": [
+          "Pipes"
+        ],
+        "summary": "5.6 Global Pipe",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchDemoPipeGlobal2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username"
+                ],
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "username": "Sara Ali"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Pipes"
+        ],
+        "x-fern-sdk-method-name": "5.6 Global Pipe"
+      }
+    }
+  },
+  "openapi": "3.1.0",
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ]
+}
