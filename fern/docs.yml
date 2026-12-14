@@ -10,23 +10,14 @@ navigation:
   - api: Assignment19 - E-Commerce API
     slug: assignment-19-e-commerce-api
     api-name: collection
-    layout: &a1
-      - plant:
-          summary: docs/pages/plant-overview.mdx
-      - store:
-          summary: docs/pages/store-overview.mdx
-      - user:
-          summary: docs/pages/user-overview.mdx
     summary: docs/pages/collection-overview.mdx
   - api: Swagger Plant Store - OpenAPI 3.1
     slug: swagger-plant-store-open-api-3-1
     api-name: example-openapi
-    layout: *a1
     summary: docs/pages/collection-overview.mdx
   - api: Plant Store AsyncAPI
     slug: plant-store-async-api
     api-name: example-asyncapi
-    layout: *a1
     summary: docs/pages/collection-overview.mdx
 colors:
   accent-primary:
